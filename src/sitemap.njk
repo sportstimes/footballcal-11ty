@@ -1,0 +1,24 @@
+---
+permalink: /sitemap.xml
+layout: null
+eleventyExcludeFromCollections: true
+---
+{#-
+  Tag pages (src/tags.md) paginate over `collections`, and Eleventy only adds
+  the first such page to collections.all, so they are listed separately from
+  the tag names using the same rules as tags.11tydata.js.
+-#}
+{%- set notTags = ['all', 'webcal-game', 'changelog', 'changelogEntries', 'redirects'] -%}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if item.url and item.url.endsWith('/') and not item.data.noindex and not item.inputPath.endsWith('/tags.md') %}
+  <url><loc>{{ item.url | absoluteUrl(site.url) }}</loc></url>
+{%- endif %}
+{%- endfor %}
+{%- for tag, items in collections %}
+{%- if tag not in notTags and (tag | isIndexableTag) %}
+  <url><loc>{{ tag | tagUrl | absoluteUrl(site.url) }}</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>

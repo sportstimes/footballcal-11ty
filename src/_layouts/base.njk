@@ -14,6 +14,8 @@
         {% endif %}
         <meta name="keywords" content="{{ meta.keywords }}"/>
         {% if noindex %}<meta name="robots" content="noindex,follow"/>{% endif %}
+        {# Always the production domain, so pages.dev previews never compete with footballcal.com #}
+        <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}"/>
         <meta name="apple-mobile-web-app-title" content="{{ site.title }}"/>
         <meta name="application-name" content="{{ site.title }}"/>
         <link rel="icon" href="{{ "/img/footballcal-32.png" | url }}"/>
@@ -61,7 +63,7 @@
                     &copy; 2020-{% year %} Football Cal. All football trademarks are copyright to respective owners. Built with
                     <a href="https://github.com/sportstimes/footballcal-11ty/">11ty</a>.
                                                                                            
-                    Hosted on <a href="https://github.com/">Github Pages</a>.
+                    Hosted on <a href="https://pages.cloudflare.com/">Cloudflare Pages</a>.
 
                     <a href="{{ '/about/' | url }}">What's this all about?</a> |
                     <a href="{{ '/changelog/' | url }}">Changelog</a>

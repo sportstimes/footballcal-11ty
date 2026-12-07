@@ -210,7 +210,7 @@ layout: base.njk
   "@type": "ItemList",
   "name": {{ (tag + " Games") | dump | safe }},
   "description": {{ pageDescription | dump | safe }},
-  "url": {{ (('/' + (tag | slugify) + '/') | absoluteUrl(config.baseUrl)) | dump | safe }},
+  "url": {{ (page.url | absoluteUrl(config.baseUrl)) | dump | safe }},
   "itemListElement": [
     {% for game in collections[tag] %}
     {
