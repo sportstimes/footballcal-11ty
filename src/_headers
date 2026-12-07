@@ -1,0 +1,7 @@
+# Cloudflare Pages headers. Keep the pages.dev copies (production alias and
+# per-branch previews) out of search results; footballcal.com is canonical.
+https://footballcal.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:subdomain.footballcal.pages.dev/*
+  X-Robots-Tag: noindex

@@ -9,7 +9,8 @@ module.exports = class {
         data: 'collections',
         size: 1,
         alias: 'games',
-        filter: ['all', 'webcal-game']
+        // Skip collections that aren't fixture lists (they produced junk feeds)
+        filter: ['all', 'webcal-game', 'changelog', 'changelogEntries', 'redirects']
       },
       permalink: function (data) {
         return `/${this.slugify(data.games)}.ics`

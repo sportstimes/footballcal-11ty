@@ -8,6 +8,7 @@ const validTags = require('./src/_filters/validTags')
 const webcal = require('./src/_filters/webcal')
 const { upcoming, past, limit, next } = require('./src/_filters/collections')
 
+const { tagUrl, isIndexableTag } = require('./src/_methods/tags')
 const showDate = require('./src/_methods/showDate')
 const isPast = require('./src/_methods/isPast')
 
@@ -21,6 +22,8 @@ module.exports = config => {
   config.addFilter('validTags', validTags)
   config.addFilter('webcal', webcal)
   config.addFilter('isPast', isPast)
+  config.addFilter('tagUrl', tagUrl)
+  config.addFilter('isIndexableTag', isIndexableTag)
 
   // collections…
   config.addFilter('limit', limit)
@@ -56,7 +59,8 @@ module.exports = config => {
 
   config.addPassthroughCopy({
     'src/_assets/img': 'img',
-    'src/_assets/js': 'js'
+    'src/_assets/js': 'js',
+    'src/_headers': '_headers'
   })
 
   return {

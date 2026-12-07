@@ -143,7 +143,7 @@ layout: base.njk
 <ul class="inline">
     {% for tag in tags | validTags %}
         <li>
-            <a href="{{ ('/' + (tag | slugify) + '/') | url }}" rel="tag">{{ tag }} games</a>
+            <a href="{{ tag | tagUrl | url }}" rel="tag">{{ tag }} games</a>
         </li>
     {% endfor %}
     <li>
